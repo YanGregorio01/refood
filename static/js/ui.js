@@ -221,13 +221,16 @@ export function montarTopo(ativo = "") {
   const el = document.getElementById("topo");
   if (!el) return;
   el.className = "topo";
+  const atual = sessao();
+  // O consumidor logado tem a própria página inicial: "Início" e a marca levam
+  // para ela, e não para a página de divulgação (que pede para criar conta).
+  const inicio = atual?.conta.tipo === "COMUM" ? "/inicio.html" : "/index.html";
   const links = [
-    ["inicio", "Início", "/index.html"],
+    ["inicio", "Início", inicio],
     ["mapa", "Mapa", "/mapa.html"],
     ["catalogo", "Catálogo", "/catalogo.html"],
     ["sobre", "Sobre", "/index.html#como-funciona"],
   ];
-  const atual = sessao();
   let acoes;
   if (!atual) {
     acoes = `<a class="btn btn-contorno btn-pequeno" href="/login.html">Entrar / Cadastrar</a>`;
@@ -247,7 +250,7 @@ export function montarTopo(ativo = "") {
   }
   el.innerHTML = `
     <div class="container">
-      ${MARCA()}
+      ${MARCA("Refood", inicio)}
       <nav class="nav" aria-label="Principal">
         ${links.map(([id, texto, href]) => `<a href="${href}"${id === ativo ? ' aria-current="page"' : ""}>${texto}</a>`).join("")}
       </nav>
@@ -284,7 +287,7 @@ export function montarRodape() {
     <div class="container">
       <div class="rodape-grade">
         <div>${MARCA()}<p style="margin-top:16px">Conectando pontas para um consumo mais inteligente, responsável e gerando menos impacto ambiental no Brasil.</p></div>
-        <div><h4>Links úteis</h4><a href="/index.html#como-funciona">Sobre nós</a><a href="/index.html#como-funciona">Perguntas frequentes</a><a href="/index.html">Política de privacidade</a><a href="/index.html">Contato</a></div>
+        <div><h4>Links úteis</h4><a href="/index.html#como-funciona">Sobre nós</a><a href="/ajuda.html#perguntas">Perguntas frequentes</a><a href="/ajuda.html#privacidade">Política de privacidade</a><a href="/ajuda.html#contato">Contato</a></div>
         <div><h4>Compromisso global</h4><p>Atuamos diretamente nos Objetivos de Desenvolvimento Sustentável da ONU para 2030.</p>
           <div class="ods"><span><b>ODS 2</b> Fome Zero</span><span><b>ODS 12</b> Consumo Resp.</span></div></div>
       </div>
@@ -372,8 +375,11 @@ export function etiquetaSacola(s) {
 }
 
 /** HTML de um card de sacola (catálogo, início do cliente, página da loja). */
-export function cardSacola(s, { textoBotao = "Reservar" } = {}) {
+export function cardSacola(s, { textoBotao } = {}) {
   const link = `/sacola.html?id=${s.id_alimento}`;
+  // Só conta de consumidor reserva: loja e ONG veem "Ver detalhes" em vez de "Reservar".
+  const tipo = sessao()?.conta.tipo;
+  textoBotao ??= tipo && tipo !== "COMUM" ? "Ver detalhes" : "Reservar";
   return `
     <article class="sacola">
       <a class="sacola-foto" href="${link}" tabindex="-1" aria-hidden="true">

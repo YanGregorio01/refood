@@ -9,7 +9,7 @@ import {
 import { barraProgresso, iconeCliente, mostrarErro, plural } from "/js/cliente.js";
 
 const conta = exigirLogin("COMUM");
-montarTopo("");
+montarTopo("inicio");
 montarRodape();
 
 const areaPerto = document.getElementById("perto");

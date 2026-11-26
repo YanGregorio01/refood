@@ -71,6 +71,21 @@ function atualizarUrl() {
 }
 
 // ----------------------------------------------------------------- busca na API
+/** Mensagem da lista vazia. Vindo de "Reservar novamente" (só ?estabelecimento=),
+ *  a pessoa não mexeu em filtro nenhum: o certo é dizer que a loja está sem sacolas. */
+function listaVazia() {
+  const soALoja = filtros.estabelecimento
+    && Object.keys(FILTROS_PADRAO).every((k) => k === "estabelecimento" || filtros[k] === FILTROS_PADRAO[k]);
+  if (soALoja) {
+    const loja = document.getElementById("aviso-loja-nome").textContent;
+    return vazio(`${loja === "uma loja" ? "Esta loja" : loja} está sem sacolas agora`,
+      "Novas sacolas aparecem ao longo do dia. Enquanto isso, veja o que as outras lojas têm.",
+      '<button class="btn btn-primario" type="button" data-limpar>Ver todas as sacolas</button>');
+  }
+  return vazio("Nenhuma sacola encontrada", "Tente mudar os filtros ou buscar outro termo.",
+    '<button class="btn btn-contorno" type="button" data-limpar>Limpar filtros</button>');
+}
+
 function textoTotal(total) {
   if (total === 0) return "Nenhuma sacola encontrada";
   return total === 1 ? "1 sacola encontrada" : `${total} sacolas encontradas`;
@@ -113,10 +128,7 @@ async function carregar(maisUma = false) {
       carregadas += resposta.itens.length;
     } else {
       carregadas = resposta.itens.length;
-      grade.innerHTML = carregadas
-        ? cards
-        : vazio("Nenhuma sacola encontrada", "Tente mudar os filtros ou buscar outro termo.",
-          '<button class="btn btn-contorno" type="button" data-limpar>Limpar filtros</button>');
+      grade.innerHTML = carregadas ? cards : listaVazia();
     }
     titulo.textContent = textoTotal(resposta.total);
     botaoMais.hidden = carregadas >= resposta.total;
@@ -227,8 +239,9 @@ async function iniciar() {
   mostrarFiltrosNaTela();
   grade.innerHTML = '<div class="esqueleto" style="height:330px"></div>'.repeat(6);
   carregarCategorias();
-  mostrarAvisoDaLoja();
+  const aviso = mostrarAvisoDaLoja(); // o nome da loja entra na mensagem de lista vazia
   usuario = await localizacao();
+  await aviso;
   carregar();
 }
 

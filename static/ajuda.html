@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ajuda | Refood</title>
+  <meta name="description" content="Perguntas frequentes, política de privacidade e contato do Refood.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/css/refood.css">
+  <style>
+    /* Tela nova (não existe no Figma): destino dos links "Perguntas frequentes",
+       "Política de privacidade" e "Contato" do rodapé e da "Central de ajuda" do perfil. */
+    .pagina { max-width: 860px; padding-top: 40px; padding-bottom: 72px; display: grid; gap: 40px; }
+    .pagina-cabecalho p { margin-top: 8px; max-width: 60ch; }
+    .indice { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .bloco { display: grid; gap: 16px; scroll-margin-top: 96px; }
+    .bloco > p, .bloco li { color: var(--texto-2); }
+    .bloco ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+
+    .perguntas { display: grid; gap: 10px; }
+    .pergunta { background: var(--branco); border: 1px solid var(--linha); border-radius: var(--raio-g); }
+    .pergunta summary { cursor: pointer; padding: 16px 20px; font-weight: 600; list-style: none;
+      display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+    .pergunta summary::-webkit-details-marker { display: none; }
+    .pergunta summary::after { content: "+"; font-size: 22px; line-height: 1; color: var(--verde); flex: none; }
+    .pergunta[open] summary::after { content: "−"; }
+    .pergunta p { padding: 0 20px 18px; color: var(--texto-2); }
+
+    .equipe { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; margin-top: 4px; }
+    @media (max-width: 640px) { .equipe { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header id="topo"></header>
+
+  <main class="container pagina">
+    <div class="pagina-cabecalho">
+      <h1>Central de ajuda</h1>
+      <p class="muted">Como funcionam as reservas e as doações, o que fazemos com os seus dados e como falar com a equipe.</p>
+      <nav class="indice" aria-label="Nesta página">
+        <a class="btn btn-contorno btn-pequeno" href="#perguntas">Perguntas frequentes</a>
+        <a class="btn btn-contorno btn-pequeno" href="#privacidade">Política de privacidade</a>
+        <a class="btn btn-contorno btn-pequeno" href="#contato">Contato</a>
+      </nav>
+    </div>
+
+    <section class="bloco" id="perguntas" aria-labelledby="t-perguntas">
+      <h2 id="t-perguntas">Perguntas frequentes</h2>
+      <div class="perguntas">
+        <details class="pergunta">
+          <summary>O que vem numa sacola surpresa?</summary>
+          <p>Alimentos bons que a loja não vendeu no dia. O conteúdo exato muda a cada dia, mas a página da sacola mostra a descrição da loja, a categoria, o peso aproximado e o valor original.</p>
+        </details>
+        <details class="pergunta">
+          <summary>Quanto custa?</summary>
+          <p>Cada sacola sai por até 70% menos que o valor original. O preço com desconto e o preço cheio aparecem no card da sacola.</p>
+        </details>
+        <details class="pergunta">
+          <summary>Como eu pago?</summary>
+          <p>Você escolhe cartão ou Pix ao confirmar a reserva. Neste protótipo o pagamento é simulado: nenhum valor é cobrado.</p>
+        </details>
+        <details class="pergunta">
+          <summary>Como retiro a sacola?</summary>
+          <p>Vá até a loja dentro do horário de retirada e mostre o código da reserva. O código fica em Meus pedidos, na reserva correspondente.</p>
+        </details>
+        <details class="pergunta">
+          <summary>Posso cancelar uma reserva?</summary>
+          <p>Pode, enquanto a sacola não tiver sido retirada. Ao cancelar, ela volta a ficar disponível para outras pessoas.</p>
+        </details>
+        <details class="pergunta">
+          <summary>E se eu não conseguir buscar no horário?</summary>
+          <p>Quando o horário de retirada acaba, a reserva expira e aparece como expirada em Meus pedidos.</p>
+        </details>
+        <details class="pergunta">
+          <summary>Tenho uma loja. Como começo a vender?</summary>
+          <p>Crie uma conta de comerciante, complete os dados da loja (com o endereço marcado no mapa) e cadastre as sacolas do dia no painel. Os pedidos chegam na tela de Pedidos.</p>
+        </details>
+        <details class="pergunta">
+          <summary>Como funcionam as doações para ONGs?</summary>
+          <p>A loja publica o que tem para doar. As ONGs cadastradas veem as ofertas no mapa de doações e pedem o que precisam. A loja confirma o pedido e a ONG retira no local.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="bloco" id="privacidade" aria-labelledby="t-privacidade">
+      <h2 id="t-privacidade">Política de privacidade</h2>
+      <p>Guardamos só o necessário para as reservas e as doações funcionarem, e não vendemos nem repassamos dados a terceiros.</p>
+      <ul>
+        <li><strong>Conta:</strong> nome, e-mail e telefone. A senha é guardada só de forma cifrada: nem a equipe consegue lê-la.</li>
+        <li><strong>Lojas e ONGs:</strong> nome, endereço, telefone e o ponto no mapa, que aparecem para quem usa a plataforma.</li>
+        <li><strong>Reservas:</strong> a loja vê o seu primeiro nome e o código da reserva, para entregar a sacola certa.</li>
+        <li><strong>Localização:</strong> o navegador pede permissão antes. Ela serve só para mostrar as lojas mais perto e não fica salva na sua conta.</li>
+      </ul>
+      <p>Para pedir a correção ou a exclusão dos seus dados, fale com a equipe pelo contato abaixo, como prevê a Lei Geral de Proteção de Dados (LGPD).</p>
+    </section>
+
+    <section class="bloco" id="contato" aria-labelledby="t-contato">
+      <h2 id="t-contato">Contato</h2>
+      <p>O Refood é o Projeto Integrador 4 do curso de Ciência de Dados e Inteligência Artificial da PUC-Campinas. Dúvidas e sugestões podem ser enviadas à equipe:</p>
+      <ul class="equipe">
+        <li>João Luís Erustes Zamuner</li>
+        <li>Pedro Augusto Amorim e Oliveira</li>
+        <li>Vitor Soares Polizel</li>
+        <li>Yan Gregorio</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer id="rodape"></footer>
+  <script type="module" src="/js/paginas/ajuda.js"></script>
+</body>
+</html>

@@ -1,9 +1,26 @@
 // Página inicial (tela 5.1): números de impacto e parceiros de destaque.
-import { api } from "/js/api.js";
+import { api, sessao } from "/js/api.js";
 import { esc, imagem, montarRodape, montarTopo, moeda, numero } from "/js/ui.js";
 
-montarTopo("inicio");
+const conta = sessao()?.conta;
+// Para o consumidor logado, "Início" aponta para /inicio.html: aqui não fica destacado.
+montarTopo(conta?.tipo === "COMUM" ? "" : "inicio");
 montarRodape();
+
+// Quem já tem conta não precisa dos cards "Sou consumidor / comerciante / ONG"
+// (eles abrem o cadastro): no lugar, um atalho para a área da pessoa.
+if (conta) {
+  const destino = conta.tipo === "COMUM" ? "/inicio.html" : conta.pagina_inicial;
+  const texto = conta.tipo === "COMUM"
+    ? "Veja as sacolas perto de você e acompanhe suas reservas."
+    : conta.tipo === "ONG" ? "Veja as doações disponíveis e suas solicitações." : "Cadastre sacolas e acompanhe os pedidos da loja.";
+  const perfis = document.querySelector(".perfis");
+  perfis.classList.add("perfis-logado");
+  perfis.innerHTML = `
+    <a class="perfil destaque" href="${esc(destino)}">
+      <strong>Continuar como ${esc(conta.organizacao || conta.nome)}</strong><span>${texto}</span>
+    </a>`;
+}
 
 async function carregarImpacto() {
   try {

@@ -67,7 +67,9 @@
     .ja-logado .acoes { display: flex; flex-wrap: wrap; gap: 12px; }
 
     @media (max-width: 860px) {
-      .acesso { grid-template-columns: 1fr; min-height: 0; background: var(--creme); }
+      .acesso { grid-template-columns: minmax(0, 1fr); min-height: 0; background: var(--creme); }
+      /* em 320 px "Continuar com Google + Em breve" não cabe numa linha: o selo desce */
+      .form-acesso .btn-bloco { white-space: normal; flex-wrap: wrap; row-gap: 4px; padding-block: 8px; }
       .acesso-foto { display: none; }
       .acesso-lado { padding: 32px 16px 48px; }
       .abas-largas { background: var(--branco); }

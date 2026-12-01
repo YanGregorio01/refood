@@ -29,13 +29,15 @@
 
     /* Coluna da direita: busca, filtros e mapa ou lista */
     .explorar-direita { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
-    .ferramentas { background: var(--branco); border-bottom: 1px solid var(--linha); padding: 14px 20px; display: grid; gap: 12px; }
+    .ferramentas { background: var(--branco); border-bottom: 1px solid var(--linha); padding: 14px 20px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
     .ferramentas-linha { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
     .busca-mapa { flex: 1 1 320px; display: flex; align-items: center; gap: 10px; background: var(--creme); border: 1px solid var(--linha);
       border-radius: var(--raio); padding: 4px 4px 4px 14px; }
     .busca-mapa:focus-within { border-color: var(--verde); background: var(--branco); }
     .busca-mapa svg { width: 18px; height: 18px; color: var(--verde); flex: none; }
-    .busca-mapa input { flex: 1; min-width: 0; border: 0; background: none; min-height: 38px; outline: none; }
+    /* width: 0 + flex: 1 tira a largura mínima do campo (uns 200 px) sem impedir que ele cresça */
+    .busca-mapa { min-width: 0; }
+    .busca-mapa input { flex: 1; width: 0; min-width: 0; border: 0; background: none; min-height: 38px; outline: none; }
     .chips-raio .chip { min-height: 32px; padding: 0 12px; font-size: 13px; }
     .alternar-modo { margin-left: auto; }
     .alternar-modo button { padding: 8px 16px; }

@@ -13,14 +13,17 @@
   <style>
     /* Tela 5.4 do Figma: Catálogo (no celular, tela 1.3) */
     .filtros { background: var(--branco); border-bottom: 1px solid var(--linha); padding-block: 18px; }
-    .filtros .container { display: grid; gap: 14px; }
+    /* minmax(0, 1fr): sem ele o campo de busca impõe largura mínima e a página rola de lado em 320 px */
+    .filtros .container { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
     .filtros-linha { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
 
     .busca { flex: 1 1 280px; display: flex; align-items: center; gap: 10px; background: var(--creme); border: 1px solid var(--linha);
       border-radius: var(--raio-p); padding: 3px 3px 3px 14px; }
     .busca:focus-within { border-color: var(--verde); background: var(--branco); }
     .busca svg { width: 18px; height: 18px; color: var(--texto-3); flex: none; }
-    .busca input { flex: 1; min-width: 0; border: 0; background: none; min-height: 36px; outline: none; }
+    /* width: 0 + flex: 1 tira a largura mínima do campo (uns 200 px) sem impedir que ele cresça */
+    .busca { min-width: 0; }
+    .busca input { flex: 1; width: 0; min-width: 0; border: 0; background: none; min-height: 36px; outline: none; }
 
     .filtro { display: flex; align-items: center; gap: 8px; }
     .filtro label { font-size: 13px; font-weight: 600; color: var(--texto-2); white-space: nowrap; }

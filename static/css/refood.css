@@ -94,7 +94,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .nav { display: none; }
   .topo .container { gap: 12px; }
   .topo-acoes { margin-left: auto; }
-  .menu-mobile { display: inline-grid; }
+  .menu-mobile { display: inline-grid; place-items: center; }
   .nav.aberto { display: grid; position: absolute; top: 72px; left: 0; right: 0; background: var(--branco);
     padding: 12px 24px 20px; gap: 6px; border-bottom: 1px solid var(--linha); }
 }
@@ -103,6 +103,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
   /* no celular pequeno o botão de texto some: o menu do avatar tem os mesmos links */
   .topo .topo-acoes > .btn:has(+ .menu-conta) { display: none; }
   .topo .marca { font-size: 20px; }
+}
+
+@media (max-width: 380px) {
+  /* celular pequeno (320 px): "Entrar / Cadastrar" vira só "Entrar" para caber ao lado da marca */
+  .so-largo { display: none; }
 }
 
 /* ------------------------------------------------------------------ botões */
@@ -162,7 +167,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .sacola-foto .badge { position: absolute; top: 12px; left: 12px; }
 .sacola-corpo { padding: 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
 .sacola-loja { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 600; color: var(--verde); }
-.sacola-loja span:last-child { color: var(--texto-3); font-weight: 500; }
+.sacola-loja span:last-child { color: var(--texto-3); font-weight: 500; white-space: nowrap; }
 .sacola-nome { font-family: var(--fonte-titulo); font-weight: 700; font-size: 16px; color: var(--texto); text-decoration: none; }
 .sacola-nome:hover { color: var(--verde); }
 .sacola-horario { font-size: 13px; color: var(--texto-2); display: flex; align-items: center; gap: 6px; }
@@ -263,10 +268,13 @@ textarea.entrada { min-height: 96px; resize: vertical; }
 .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; }
 .kpi { background: var(--branco); border: 1px solid var(--linha); border-radius: var(--raio-g); padding: 18px 20px; display: grid; gap: 6px; }
 .kpi span { font-size: 13px; color: var(--texto-2); }
-.kpi { min-width: 0; }
-.kpi strong { font-family: var(--fonte-titulo); font-size: clamp(20px, 5.4vw, 28px); overflow-wrap: anywhere; font-weight: 800; color: var(--verde); font-variant-numeric: tabular-nums; }
+/* O número do KPI cresce com a largura do próprio card (cqi), não da tela:
+   assim "R$ 2.964,90" cabe numa linha mesmo com quatro cards lado a lado no tablet. */
+.kpi { min-width: 0; container-type: inline-size; }
+.kpi strong { font-family: var(--fonte-titulo); font-size: clamp(16px, 14cqi, 28px); font-weight: 800; color: var(--verde); font-variant-numeric: tabular-nums; }
 .kpi small { font-size: 12px; color: var(--texto-3); }
-.painel-menu-btn { display: none; }
+.cabecalho-acoes { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.painel-menu-btn { display: none; align-items: center; justify-content: center; cursor: pointer; }
 
 @media (max-width: 960px) {
   .painel { grid-template-columns: minmax(0, 1fr); }
@@ -274,6 +282,8 @@ textarea.entrada { min-height: 96px; resize: vertical; }
   .lateral.aberta { transform: none; }
   .painel-conteudo { padding: 20px 16px 40px; }
   .painel-menu-btn { display: inline-flex; }
+  /* No celular, as ações e o botão do menu ficam no alto, acima do título (painel e ONG) */
+  .cabecalho-acoes { order: -1; width: 100%; justify-content: flex-end; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -12,10 +12,6 @@
   <style>
     /* Tela nova, sem desenho no Figma: doações do comerciante para as ONGs.
        O fluxo está em docs/API.md, "Doações do comerciante". Segue o visual das telas 6.7 e 6.8. */
-    .cabecalho-acoes { display: flex; align-items: center; gap: 12px; }
-    .painel-menu-btn { align-items: center; justify-content: center; cursor: pointer; }
-    /* No celular, as ações e o botão do menu ficam no alto, acima do título */
-    @media (max-width: 960px) { .cabecalho-acoes { order: -1; width: 100%; justify-content: flex-end; } }
 
     .doacoes-grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
     .coluna { display: grid; gap: 24px; }
@@ -35,7 +31,9 @@
     .obs { font-size: 13px; color: var(--texto-2); font-style: italic; margin-top: 4px; }
     .item-acoes { display: flex; gap: 8px; flex-wrap: wrap; }
 
-    @media (max-width: 1100px) { .doacoes-grade { grid-template-columns: 1fr; } }
+    @media (max-width: 1100px) { .doacoes-grade { grid-template-columns: minmax(0, 1fr); } }
+    /* no celular os botões descem para baixo do texto, em vez de espremê-lo numa coluna estreita */
+    @media (max-width: 600px) { .oferta .item-corpo, .pedido-ong .item-corpo { flex-basis: 100%; } }
   </style>
 </head>
 <body>

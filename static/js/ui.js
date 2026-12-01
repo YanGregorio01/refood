@@ -233,7 +233,7 @@ export function montarTopo(ativo = "") {
   ];
   let acoes;
   if (!atual) {
-    acoes = `<a class="btn btn-contorno btn-pequeno" href="/login.html">Entrar / Cadastrar</a>`;
+    acoes = `<a class="btn btn-contorno btn-pequeno" href="/login.html"><span>Entrar<span class="so-largo"> / Cadastrar</span></span></a>`;
   } else {
     const c = atual.conta;
     const destino = c.tipo === "COMUM" ? "/perfil.html" : c.pagina_inicial;

@@ -12,10 +12,6 @@
   <style>
     /* Tela 6.7 do Figma: Cadastrar Sacola (no celular, tela 3.2), mais a lista
        "Suas sacolas", que não tem tela própria no Figma. */
-    .cabecalho-acoes { display: flex; align-items: center; gap: 12px; }
-    .painel-menu-btn { align-items: center; justify-content: center; cursor: pointer; }
-    /* No celular, as ações e o botão do menu ficam no alto, acima do título */
-    @media (max-width: 960px) { .cabecalho-acoes { order: -1; width: 100%; justify-content: flex-end; } }
     .card-titulo h2 { font-size: 20px; }
     .card-titulo { flex-wrap: wrap; }
 
@@ -55,6 +51,9 @@
     @media (max-width: 600px) {
       .duas-colunas { grid-template-columns: 1fr; }
       .item-acoes { width: 100%; }
+      /* foto e texto na primeira linha; o preço desce para a linha de baixo, alinhado ao texto */
+      .sacola-item .item-corpo { flex: 1 1 calc(100% - 70px); }
+      .item-preco { display: flex; align-items: baseline; gap: 8px; margin-left: 70px; }
     }
   </style>
 </head>

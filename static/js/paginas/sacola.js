@@ -71,7 +71,7 @@ function mostrarSacola(s) {
         <img src="${imagem(s.foto_estabelecimento)}" alt="">
         <div>
           <span class="rotulo">Estabelecimento parceiro</span>
-          <a href="${lojaLink}">${esc(s.estabelecimento)} →</a>
+          <a href="${lojaLink}">${esc(s.estabelecimento)}&nbsp;→</a>
         </div>
         <span class="parceiro-nota">${nota}</span>
       </div>

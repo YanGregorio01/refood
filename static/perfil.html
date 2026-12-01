@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="/css/refood.css">
   <style>
     /* Tela 6.6 do Figma: Meu perfil (consumidor) */
-    .pagina { padding-top: 40px; display: grid; gap: 24px; }
+    .pagina { padding-top: 40px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
     .pagina-cabecalho p { margin-top: 6px; }
 
     /* Linha de cima: quem é a pessoa + três números (.kpi do refood.css) */
@@ -59,7 +59,7 @@
       .quem { grid-column: 1 / -1; }
     }
     @media (max-width: 860px) {
-      .perfil-grade { grid-template-columns: 1fr; grid-template-areas: "nivel" "conta" "sair"; grid-template-rows: none; }
+      .perfil-grade { grid-template-columns: minmax(0, 1fr); grid-template-areas: "nivel" "conta" "sair"; grid-template-rows: none; }
     }
     @media (max-width: 600px) {
       .perfil-topo { grid-template-columns: 1fr; }

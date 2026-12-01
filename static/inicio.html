@@ -52,7 +52,9 @@
     .lojas .item { color: var(--texto); text-decoration: none; transition: border-color .15s, box-shadow .15s; }
     .lojas .item:hover { border-color: var(--verde-claro); box-shadow: var(--sombra); }
     .lojas .item-foto { width: 64px; height: 64px; }
-    .loja-topo { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .loja-topo { display: flex; align-items: center; gap: 4px 10px; flex-wrap: wrap; }
+    /* o selo quebra linha em vez de passar por baixo da seta no celular */
+    .loja-topo .badge { white-space: normal; }
     .loja-seta { width: 36px; height: 36px; border-radius: 50%; background: var(--creme); color: var(--verde); display: grid; place-items: center; flex: none; }
     .loja-seta svg { width: 18px; height: 18px; }
 
